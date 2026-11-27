@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOHAMMED RASHIK S. — Personal Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Mohammed Rashik S. — B.Sc. Computer Technology (Generative AI) student at Rathinam Global Deemed to be University and International Yoga Gold Medalist (Nepal, 2026)."
+  />
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-deep: #080808;
+      --bg-charcoal: #141414;
+      --text-white: #FFFFFF;
+      --text-soft: #EDEDED;
+      --accent-gold: #C8A96B;
+      --text-muted: #929292;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #080808;
+      color: #EDEDED;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #080808;
+      color: #EDEDED;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: rgba(200, 169, 107, 0.28);
+      color: #FFFFFF;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-sans-clean {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Subtle architectural grid background */
+    .luxury-grid-bg {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242424;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8A96B;
+    }
+
+    /* Preloader animations */
+    @keyframes preloaderLine {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    .animate-preloader-line {
+      animation: preloaderLine 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gentle scroll indicator float */
+    @keyframes floatDown {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(4px);
+      }
+    }
+
+    .animate-float-down {
+      animation: floatDown 2s ease-in-out infinite;
+    }
+
+    /* Scroll reveal states */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Desktop Cursor */
+    #custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1px solid rgba(200, 169, 107, 0.38);
+      background-color: rgba(200, 169, 107, 0);
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease-out, height 0.2s ease-out,
+                  border-color 0.2s ease-out, background-color 0.2s ease-out,
+                  opacity 0.2s ease-out;
+    }
+
+    #custom-cursor-ring.is-hovering {
+      width: 46px;
+      height: 46px;
+      border-color: rgba(200, 169, 107, 0.85);
+      background-color: rgba(200, 169, 107, 0.08);
+    }
+
+    #custom-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #C8A96B;
+      pointer-events: none;
+      z-index: 91;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease-out, opacity 0.2s ease-out;
+    }
+
+    @media (pointer: coarse), (max-width: 767px) {
+      #custom-cursor-ring,
+      #custom-cursor-dot {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .animate-preloader-line,
+      .animate-float-down {
+        animation: none !important;
+      }
+      #custom-cursor-ring,
+      #custom-cursor-dot {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#080808] text-[#EDEDED]">
+
+  <!-- ====================================================================== -->
+  <!-- INITIAL PRELOADER ("MR" IN GOLD + MINIMAL ANIMATED LINE)               -->
+  <!-- ====================================================================== -->
+  <div
+    id="luxury-preloader"
+    aria-label="Loading portfolio"
+    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080808] transition-opacity duration-500"
+  >
+    <div class="flex flex-col items-center">
+      <span class="font-editorial text-4xl sm:text-5xl tracking-[0.22em] text-[#C8A96B] font-medium select-none">
+        MR
+      </span>
+      <div class="mt-6 h-[1px] w-36 overflow-hidden bg-white/10">
+        <div class="h-full w-full bg-[#C8A96B] animate-preloader-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- CUSTOM DESKTOP CURSOR                                                  -->
+  <!-- ====================================================================== -->
+  <div id="custom-cursor-ring" aria-hidden="true"></div>
+  <div id="custom-cursor-dot" aria-hidden="true"></div>
+
+  <!-- ====================================================================== -->
+  <!-- STICKY NAVIGATION BAR                                                  -->
+  <!-- ====================================================================== -->
+  <header
+    id="site-header"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-6"
+  >
+    <!-- Gold Scroll Progress Hairline -->
+    <div
+      id="scroll-progress-bar"
+      class="absolute bottom-0 left-0 right-0 h-[1px] origin-left bg-[#C8A96B]/70"
+      style="transform: scaleX(0);"
+    ></div>
+
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-12">
+      <!-- Monogram Logo -->
+      <a
+        href="#home"
+        aria-label="Mohammed Rashik S. Home"
+        class="group flex items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A96B]"
+      >
+        <span class="flex h-9 w-9 items-center justify-center rounded-sm border border-[#C8A96B]/50 bg-[#141414]/80 font-editorial text-sm tracking-[0.18em] text-[#C8A96B] transition-colors duration-300 group-hover:border-[#C8A96B] group-hover:bg-[#C8A96B]/10">
+          MR
+        </span>
+        <span class="hidden sm:inline-block text-xs font-medium tracking-[0.22em] text-[#EDEDED]/90 uppercase transition-colors group-hover:text-white">
+          Mohammed Rashik S.
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+        <a href="#home" data-nav-link="home" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#C8A96B]">
+          Home
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-full"></span>
+        </a>
+        <a href="#about" data-nav-link="about" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#929292] hover:text-white">
+          About
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-0 group-hover:w-full"></span>
+        </a>
+        <a href="#education" data-nav-link="education" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#929292] hover:text-white">
+          Education
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-0 group-hover:w-full"></span>
+        </a>
+        <a href="#skills" data-nav-link="skills" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#929292] hover:text-white">
+          Skills
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-0 group-hover:w-full"></span>
+        </a>
+        <a href="#certifications" data-nav-link="certifications" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#929292] hover:text-white">
+          Certifications
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-0 group-hover:w-full"></span>
+        </a>
+        <a href="#achievements" data-nav-link="achievements" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#929292] hover:text-white">
+          Achievements
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-0 group-hover:w-full"></span>
+        </a>
+        <a href="#contact" data-nav-link="contact" class="nav-link group relative py-1.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-300 text-[#929292] hover:text-white">
+          Contact
+          <span class="nav-underline absolute bottom-0 left-0 h-[1px] bg-[#C8A96B] transition-all duration-300 w-0 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation-drawer"
+        aria-label="Open menu"
+        class="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-sm border border-white/10 bg-[#141414]/80 text-[#EDEDED] transition-colors hover:border-[#C8A96B]/60 hover:text-[#C8A96B] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A96B]"
+      >
+        <i id="menu-icon-open" data-lucide="menu" class="h-5 w-5"></i>
+        <i id="menu-icon-close" data-lucide="x" class="h-5 w-5 hidden"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-navigation-drawer"
+      class="hidden fixed inset-x-0 top-[73px] bottom-0 z-40 flex-col justify-between bg-[#080808]/98 backdrop-blur-xl px-6 py-10 lg:hidden border-t border-white/[0.08]"
+    >
+      <nav aria-label="Mobile Navigation" class="flex flex-col space-y-2">
+        <a href="#home" data-mobile-link="home" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#C8A96B] font-medium">
+          <span>Home</span>
+          <span class="text-[11px] text-[#929292]">01</span>
+        </a>
+        <a href="#about" data-mobile-link="about" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#EDEDED]/80 hover:text-white">
+          <span>About</span>
+          <span class="text-[11px] text-[#929292]">02</span>
+        </a>
+        <a href="#education" data-mobile-link="education" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#EDEDED]/80 hover:text-white">
+          <span>Education</span>
+          <span class="text-[11px] text-[#929292]">03</span>
+        </a>
+        <a href="#skills" data-mobile-link="skills" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#EDEDED]/80 hover:text-white">
+          <span>Skills</span>
+          <span class="text-[11px] text-[#929292]">04</span>
+        </a>
+        <a href="#certifications" data-mobile-link="certifications" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#EDEDED]/80 hover:text-white">
+          <span>Certifications</span>
+          <span class="text-[11px] text-[#929292]">05</span>
+        </a>
+        <a href="#achievements" data-mobile-link="achievements" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#EDEDED]/80 hover:text-white">
+          <span>Achievements</span>
+          <span class="text-[11px] text-[#929292]">06</span>
+        </a>
+        <a href="#contact" data-mobile-link="contact" class="mobile-nav-link flex items-center justify-between border-b border-white/[0.06] py-4 text-sm tracking-[0.2em] uppercase transition-colors text-[#EDEDED]/80 hover:text-white">
+          <span>Contact</span>
+          <span class="text-[11px] text-[#929292]">07</span>
+        </a>
+      </nav>
+
+      <div class="pt-6 border-t border-white/[0.08]">
+        <p class="text-xs tracking-[0.18em] text-[#929292] uppercase">
+          Coimbatore, Tamil Nadu, India.
+        </p>
+        <a
+          href="mailto:mohammedrashikrashik1@gmail.com"
+          class="mt-2 inline-block text-sm text-[#C8A96B] hover:underline"
+        >
+          mohammedrashikrashik1@gmail.com
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================================================================== -->
+    <!-- SECTION 01 – HERO / LANDING PAGE                                     -->
+    <!-- ==================================================================== -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center pt-28 pb-20 md:pt-32 md:pb-24 overflow-hidden bg-[#080808] luxury-grid-bg"
+    >
+      <!-- Ambient radial gold glow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-40 right-1/4 h-[520px] w-[520px] rounded-full bg-[#C8A96B]/[0.05] blur-[140px]"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#080808] to-transparent"
+      ></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+        <div class="max-w-4xl reveal-on-scroll">
+          <!-- Minimal gold accent line + Name -->
+          <div class="flex items-center gap-4 mb-6">
+            <span class="h-[1px] w-14 bg-[#C8A96B]"></span>
+            <span class="text-xs sm:text-sm font-medium tracking-[0.28em] text-[#C8A96B] uppercase">
+              MOHAMMED RASHIK S.
+            </span>
+          </div>
+
+          <!-- Subtitle roles -->
+          <p class="text-xs sm:text-sm font-normal tracking-[0.16em] text-[#929292] uppercase mb-7 leading-relaxed">
+            Computer Technology Student | Generative AI Enthusiast | International Yoga Athlete
+          </p>
+
+          <!-- Main Editorial Headline -->
+          <h1 class="font-editorial text-4xl sm:text-6xl md:text-7xl xl:text-[4.75rem] font-normal tracking-[-0.02em] text-white leading-[1.1] mb-8">
+            Building My Future Through
+            <span class="italic text-[#C8A96B]">Technology</span>,
+            Discipline &amp; Ambition.
+          </h1>
+
+          <!-- Supporting Description -->
+          <p class="max-w-2xl text-base sm:text-lg md:text-xl font-light text-[#EDEDED]/80 leading-relaxed mb-11">
+            Exploring the possibilities of Generative AI while pursuing excellence in sports and personal growth.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a
+              href="#about"
+              class="group inline-flex items-center justify-center gap-3 rounded-sm bg-[#C8A96B] px-8 py-4 text-xs font-semibold tracking-[0.2em] text-[#080808] uppercase transition-all duration-300 hover:bg-[#d5b87e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808]"
+            >
+              <span>View My Journey</span>
+              <i data-lucide="arrow-down" class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"></i>
+            </a>
+
+            <a
+              href="#contact"
+              class="group inline-flex items-center justify-center gap-3 rounded-sm border border-white/20 bg-transparent px-8 py-4 text-xs font-medium tracking-[0.2em] text-white uppercase transition-all duration-300 hover:border-[#C8A96B] hover:text-[#C8A96B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B]"
+            >
+              <span>Contact Me</span>
+              <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Scroll-down indicator -->
+        <div class="mt-16 lg:mt-20 flex items-center justify-between border-t border-white/[0.06] pt-6">
+          <a
+            href="#about"
+            class="group inline-flex items-center gap-3 text-[11px] tracking-[0.25em] text-[#929292] uppercase transition-colors hover:text-[#C8A96B]"
+          >
+            <span>Scroll to explore</span>
+            <span class="animate-float-down inline-flex">
+              <i data-lucide="arrow-down" class="h-3.5 w-3.5 text-[#C8A96B]"></i>
+            </span>
+          </a>
+
+          <span class="hidden sm:inline-block text-[11px] tracking-[0.2em] text-[#929292] uppercase">
+            B.Sc. Computer Technology – Generative AI Student
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 02 – ABOUT ME ("Beyond The Ordinary.")                       -->
+    <!-- ==================================================================== -->
+    <section
+      id="about"
+      class="relative py-24 md:py-32 bg-[#080808] border-t border-white/[0.06]"
+    >
+      <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">01</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">About Me</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            Beyond The Ordinary.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <!-- Editorial Narrative -->
+          <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+            <p class="leading-relaxed text-lg sm:text-xl font-normal text-white">
+              I am Mohammed Rashik S., a Computer Technology student specializing in Generative AI. I am passionate about technology, continuous learning, and purposeful personal development.
+            </p>
+            <p class="leading-relaxed text-base sm:text-[17px] font-light text-[#EDEDED]/80">
+              Beyond academics, I am an international Yoga athlete with a Gold Medal achievement in Nepal in 2026. The focus, balance, and resilience cultivated on the mat directly shape how I approach complex problems in technology.
+            </p>
+            <p class="leading-relaxed text-base sm:text-[17px] font-light text-[#EDEDED]/80">
+              My ambition is to represent India at the Asian Games and continue growing as an athlete while developing my knowledge and skills in artificial intelligence and software engineering.
+            </p>
+
+            <div class="pt-4 flex items-center gap-4">
+              <span class="h-[1px] w-12 bg-[#C8A96B]"></span>
+              <span class="text-xs tracking-[0.22em] text-[#C8A96B] uppercase">
+                Technology &amp; International Sport
+              </span>
+            </div>
+          </div>
+
+          <!-- Two Dual-Identity Visual Cards -->
+          <div class="lg:col-span-5 grid grid-cols-1 gap-6">
+            <!-- Card 1: TECHNOLOGY -->
+            <div class="reveal-on-scroll group relative rounded-sm border border-white/[0.08] bg-[#141414] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold tracking-[0.26em] text-[#C8A96B] uppercase">
+                  TECHNOLOGY
+                </span>
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors duration-300 group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="cpu" class="h-4 w-4"></i>
+                </div>
+              </div>
+              <p class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug">
+                &ldquo;Learning, experimenting and exploring the future of artificial intelligence.&rdquo;
+              </p>
+              <div class="mt-6 h-[1px] w-0 bg-[#C8A96B] transition-all duration-500 group-hover:w-full"></div>
+            </div>
+
+            <!-- Card 2: ATHLETICS -->
+            <div class="reveal-on-scroll group relative rounded-sm border border-white/[0.08] bg-[#141414] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-semibold tracking-[0.26em] text-[#C8A96B] uppercase">
+                  ATHLETICS
+                </span>
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors duration-300 group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="trophy" class="h-4 w-4"></i>
+                </div>
+              </div>
+              <p class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug">
+                &ldquo;Discipline, dedication and the ambition to represent India on an international stage.&rdquo;
+              </p>
+              <div class="mt-6 h-[1px] w-0 bg-[#C8A96B] transition-all duration-500 group-hover:w-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 03 – EDUCATION ("My Academic Journey.")                      -->
+    <!-- ==================================================================== -->
+    <section
+      id="education"
+      class="relative py-24 md:py-32 bg-[#080808] border-t border-white/[0.06]"
+    >
+      <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">02</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">Education</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            My Academic Journey.
+          </h2>
+        </div>
+
+        <!-- Vertical Architectural Timeline -->
+        <div class="relative max-w-4xl">
+          <!-- Vertical Gold Hairline -->
+          <div
+            aria-hidden="true"
+            class="absolute left-3.5 sm:left-5 top-2 bottom-2 w-[1px] bg-gradient-to-b from-[#C8A96B] via-[#C8A96B]/40 to-transparent"
+          ></div>
+
+          <div class="space-y-10">
+            <div class="relative pl-12 sm:pl-16 reveal-on-scroll">
+              <!-- Gold Timeline Marker -->
+              <span
+                aria-hidden="true"
+                class="absolute left-0 sm:left-1.5 top-7 flex h-7 w-7 items-center justify-center rounded-full border border-[#C8A96B] bg-[#080808]"
+              >
+                <span class="h-2.5 w-2.5 rounded-full bg-[#C8A96B]"></span>
+              </span>
+
+              <!-- Education Card -->
+              <div class="group rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-10 transition-all duration-500 hover:border-[#C8A96B]/60">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+                  <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-[#C8A96B] uppercase">
+                    <i data-lucide="graduation-cap" class="h-4 w-4"></i>
+                    <span>2026–2029</span>
+                  </span>
+                  <span class="text-xs tracking-[0.16em] text-[#929292] uppercase">
+                    Coimbatore, Tamil Nadu, India
+                  </span>
+                </div>
+
+                <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-white mb-2">
+                  Rathinam Global Deemed to be University
+                </h3>
+
+                <p class="text-base sm:text-lg font-medium text-[#EDEDED] mb-4">
+                  B.Sc. Computer Technology – Generative AI
+                </p>
+
+                <p class="text-sm sm:text-base font-light text-[#929292] leading-relaxed">
+                  Foundational studies in computer science, programming paradigms, and Generative AI systems.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 04 – TECHNICAL SKILLS ("Skills & Expertise.")                -->
+    <!-- ==================================================================== -->
+    <section
+      id="skills"
+      class="relative py-24 md:py-32 bg-[#080808] border-t border-white/[0.06]"
+    >
+      <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">03</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">Capabilities</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            Skills &amp; Expertise.
+          </h2>
+        </div>
+
+        <!-- Skill Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Skill 1: Python -->
+          <div class="reveal-on-scroll group relative rounded-sm border border-white/[0.08] bg-[#141414] p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <div class="flex h-12 w-12 items-center justify-center rounded-sm border border-[#C8A96B]/30 bg-[#080808] text-[#C8A96B] transition-colors duration-300 group-hover:border-[#C8A96B]">
+                <i data-lucide="terminal" class="h-5 w-5"></i>
+              </div>
+              <span class="text-[11px] font-medium tracking-[0.2em] text-[#929292] uppercase">
+                Programming Language
+              </span>
+            </div>
+
+            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-white mb-4 group-hover:text-[#C8A96B] transition-colors duration-300">
+              Python
+            </h3>
+
+            <p class="text-sm sm:text-base font-light text-[#EDEDED]/75 leading-relaxed">
+              Developing core programming fluency, algorithmic problem-solving, and structured scripting foundations for data and AI workflows.
+            </p>
+          </div>
+
+          <!-- Skill 2: Generative AI -->
+          <div class="reveal-on-scroll group relative rounded-sm border border-white/[0.08] bg-[#141414] p-8 sm:p-10 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div class="flex items-start justify-between gap-4 mb-8">
+              <div class="flex h-12 w-12 items-center justify-center rounded-sm border border-[#C8A96B]/30 bg-[#080808] text-[#C8A96B] transition-colors duration-300 group-hover:border-[#C8A96B]">
+                <i data-lucide="sparkles" class="h-5 w-5"></i>
+              </div>
+              <span class="text-[11px] font-medium tracking-[0.2em] text-[#929292] uppercase">
+                Emerging Technology
+              </span>
+            </div>
+
+            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-white mb-4 group-hover:text-[#C8A96B] transition-colors duration-300">
+              Generative AI
+            </h3>
+
+            <p class="text-sm sm:text-base font-light text-[#EDEDED]/75 leading-relaxed">
+              Exploring large language models, prompt engineering principles, and practical applications of generative intelligence.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 05 – CERTIFICATIONS ("Knowledge & Certifications.")          -->
+    <!-- ==================================================================== -->
+    <section
+      id="certifications"
+      class="relative py-24 md:py-32 bg-[#080808] border-t border-white/[0.06]"
+    >
+      <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">04</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">Credentials</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            Knowledge &amp; Certifications.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Certification 1 -->
+          <article class="reveal-on-scroll group flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="code-2" class="h-4 w-4"></i>
+                </div>
+                <span class="text-[10px] tracking-[0.22em] text-[#929292] uppercase">01</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug mb-3 group-hover:text-[#C8A96B] transition-colors duration-300">
+                Python Essentials 1
+              </h3>
+            </div>
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] tracking-[0.2em] text-[#929292] uppercase">Issuing Organization</p>
+                <p class="mt-1 text-sm font-medium text-[#EDEDED]">Cisco Networking Academy</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certification 2 -->
+          <article class="reveal-on-scroll group flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="layers" class="h-4 w-4"></i>
+                </div>
+                <span class="text-[10px] tracking-[0.22em] text-[#929292] uppercase">02</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug mb-3 group-hover:text-[#C8A96B] transition-colors duration-300">
+                Digital Skills: User Experience
+              </h3>
+            </div>
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] tracking-[0.2em] text-[#929292] uppercase">Issuing Organization</p>
+                <p class="mt-1 text-sm font-medium text-[#EDEDED]">Accenture (FutureLearn)</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certification 3 -->
+          <article class="reveal-on-scroll group flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="briefcase" class="h-4 w-4"></i>
+                </div>
+                <span class="text-[10px] tracking-[0.22em] text-[#929292] uppercase">03</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug mb-3 group-hover:text-[#C8A96B] transition-colors duration-300">
+                Business Communications
+              </h3>
+            </div>
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] tracking-[0.2em] text-[#929292] uppercase">Issuing Organization</p>
+                <p class="mt-1 text-sm font-medium text-[#EDEDED]">HP LIFE</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certification 4 -->
+          <article class="reveal-on-scroll group flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="mail" class="h-4 w-4"></i>
+                </div>
+                <span class="text-[10px] tracking-[0.22em] text-[#929292] uppercase">04</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug mb-3 group-hover:text-[#C8A96B] transition-colors duration-300">
+                Business Email
+              </h3>
+            </div>
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] tracking-[0.2em] text-[#929292] uppercase">Issuing Organization</p>
+                <p class="mt-1 text-sm font-medium text-[#EDEDED]">HP LIFE</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certification 5 -->
+          <article class="reveal-on-scroll group flex flex-col justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#C8A96B]/60">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-6">
+                <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-white/[0.08] bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]/50">
+                  <i data-lucide="book-open" class="h-4 w-4"></i>
+                </div>
+                <span class="text-[10px] tracking-[0.22em] text-[#929292] uppercase">05</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-normal text-white leading-snug mb-3 group-hover:text-[#C8A96B] transition-colors duration-300">
+                Effective Presentations
+              </h3>
+            </div>
+            <div class="pt-5 mt-6 border-t border-white/[0.07] flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] tracking-[0.2em] text-[#929292] uppercase">Issuing Organization</p>
+                <p class="mt-1 text-sm font-medium text-[#EDEDED]">HP LIFE</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 06 – SPORTS & ACHIEVEMENTS ("Strength Beyond Limits.")       -->
+    <!-- ==================================================================== -->
+    <section
+      id="achievements"
+      class="relative py-24 md:py-36 bg-[#080808] border-t border-white/[0.06] overflow-hidden"
+    >
+      <!-- Ambient Gold Spotlight -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#C8A96B]/[0.045] blur-[150px]"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">05</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">International Athletics</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            Strength Beyond Limits.
+          </h2>
+        </div>
+
+        <!-- Featured Gold Medal Showcase Card -->
+        <div class="reveal-on-scroll relative rounded-sm border border-[#C8A96B]/40 bg-gradient-to-br from-[#161616] via-[#111111] to-[#0A0A0A] p-8 sm:p-12 lg:p-16">
+          <!-- Corner Luxury Accents -->
+          <span aria-hidden="true" class="absolute top-0 left-0 h-6 w-6 border-t-2 border-l-2 border-[#C8A96B]"></span>
+          <span aria-hidden="true" class="absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-[#C8A96B]"></span>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Bespoke Luxury Gold Medal Visual Emblem -->
+            <div class="lg:col-span-4 flex justify-center">
+              <div class="relative flex items-center justify-center">
+                <div class="h-56 w-56 sm:h-64 sm:w-64 rounded-full border border-[#C8A96B]/25 flex items-center justify-center p-4">
+                  <div class="h-full w-full rounded-full border border-[#C8A96B]/45 bg-[#080808] flex flex-col items-center justify-center relative shadow-[0_0_50px_rgba(200,169,107,0.12)]">
+                    <!-- Bespoke SVG Gold Medal -->
+                    <svg
+                      viewBox="0 0 120 120"
+                      class="h-28 w-28 sm:h-32 sm:w-32"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-label="Gold Medal Emblem"
+                    >
+                      <path
+                        d="M38 14L54 44H66L82 14"
+                        stroke="#C8A96B"
+                        stroke-width="2"
+                        stroke-opacity="0.8"
+                      />
+                      <path
+                        d="M46 14L60 40L74 14"
+                        stroke="#C8A96B"
+                        stroke-width="1.2"
+                        stroke-opacity="0.45"
+                      />
+                      <circle
+                        cx="60"
+                        cy="72"
+                        r="34"
+                        stroke="#C8A96B"
+                        stroke-width="2"
+                        fill="#141414"
+                      />
+                      <circle
+                        cx="60"
+                        cy="72"
+                        r="28"
+                        stroke="#C8A96B"
+                        stroke-opacity="0.45"
+                        stroke-width="1"
+                        stroke-dasharray="3 3"
+                      />
+                      <!-- Lotus / Yoga Balance Motif -->
+                      <path
+                        d="M60 52C64 60 64 67 60 73C56 67 56 60 60 52Z"
+                        stroke="#C8A96B"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M60 73C53 69 47 64 46 57C52 59 57 65 60 73Z"
+                        stroke="#C8A96B"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M60 73C67 69 73 64 74 57C68 59 63 65 60 73Z"
+                        stroke="#C8A96B"
+                        stroke-width="1.5"
+                      />
+                      <text
+                        x="60"
+                        y="89"
+                        text-anchor="middle"
+                        fill="#C8A96B"
+                        font-size="8"
+                        letter-spacing="2.5"
+                        font-family="Inter, sans-serif"
+                      >
+                        2026
+                      </text>
+                    </svg>
+
+                    <span class="mt-1 text-[10px] font-semibold tracking-[0.28em] text-[#C8A96B] uppercase">
+                      GOLD MEDAL
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievement Details -->
+            <div class="lg:col-span-8 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2.5 rounded-sm border border-[#C8A96B]/40 bg-[#C8A96B]/10 px-4 py-1.5 mb-6">
+                <i data-lucide="award" class="h-3.5 w-3.5 text-[#C8A96B]"></i>
+                <span class="text-[11px] font-semibold tracking-[0.24em] text-[#C8A96B] uppercase">
+                  INTERNATIONAL HONOUR
+                </span>
+              </div>
+
+              <h3 class="font-editorial text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-[-0.01em] leading-tight mb-6">
+                INTERNATIONAL YOGA GOLD MEDALIST
+              </h3>
+
+              <p class="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg font-light text-[#EDEDED]/80 leading-relaxed mb-8">
+                Awarded the Gold Medal in international Yoga competition in Nepal (2026), reflecting years of dedicated practice, physical mastery, and mental composure.
+              </p>
+
+              <!-- Metadata Grid: Country | Year | Sport -->
+              <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-7 max-w-lg mx-auto lg:mx-0">
+                <div>
+                  <span class="block text-[10px] tracking-[0.22em] text-[#929292] uppercase">
+                    Country
+                  </span>
+                  <span class="mt-1.5 block font-editorial text-xl sm:text-2xl text-white">
+                    Nepal
+                  </span>
+                </div>
+                <div class="border-x border-white/10 px-4">
+                  <span class="block text-[10px] tracking-[0.22em] text-[#929292] uppercase">
+                    Year
+                  </span>
+                  <span class="mt-1.5 block font-editorial text-xl sm:text-2xl text-[#C8A96B]">
+                    2026
+                  </span>
+                </div>
+                <div>
+                  <span class="block text-[10px] tracking-[0.22em] text-[#929292] uppercase">
+                    Sport
+                  </span>
+                  <span class="mt-1.5 block font-editorial text-xl sm:text-2xl text-white">
+                    Yoga
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Separate Ambition Statement Banner ("MY NEXT GOAL") -->
+        <div class="reveal-on-scroll mt-8 relative rounded-sm border border-white/[0.08] bg-[#141414] p-8 sm:p-12 overflow-hidden">
+          <!-- Subtle Indian tricolour-inspired hairline micro-accent -->
+          <div
+            aria-hidden="true"
+            class="absolute top-0 left-0 right-0 flex h-[2px] opacity-75"
+          >
+            <div class="w-1/3 bg-[#FF9933]/80"></div>
+            <div class="w-1/3 bg-white/85"></div>
+            <div class="w-1/3 bg-[#138808]/80"></div>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <div class="flex items-center gap-3 mb-3">
+                <i data-lucide="compass" class="h-4 w-4 text-[#C8A96B]"></i>
+                <span class="text-xs font-semibold tracking-[0.28em] text-[#C8A96B] uppercase">
+                  MY NEXT GOAL
+                </span>
+              </div>
+
+              <h4 class="font-editorial text-2xl sm:text-3xl md:text-4xl font-normal text-white">
+                To represent
+                <span class="text-[#C8A96B] font-medium">INDIA</span> at the
+                Asian Games.
+              </h4>
+
+              <p class="mt-3 text-sm sm:text-base font-light text-[#929292] max-w-2xl">
+                Committed to rigorous daily training, athletic progression, and national sporting excellence.
+              </p>
+            </div>
+
+            <!-- Minimalist Tricolour Hairline Badge -->
+            <div class="shrink-0 flex items-center gap-3 rounded-sm border border-white/10 bg-[#080808] px-5 py-3 self-start md:self-center">
+              <span class="flex flex-col gap-[3px] w-5" aria-hidden="true">
+                <span class="h-[2px] w-full bg-[#FF9933]/85"></span>
+                <span class="h-[2px] w-full bg-white/90"></span>
+                <span class="h-[2px] w-full bg-[#138808]/85"></span>
+              </span>
+              <span class="text-xs font-medium tracking-[0.22em] text-[#EDEDED] uppercase">
+                Team India Aspiration
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 07 – PROJECTS / CURRENTLY EXPLORING                          -->
+    <!-- ==================================================================== -->
+    <section
+      id="projects"
+      class="relative py-24 md:py-32 bg-[#080808] border-t border-white/[0.06]"
+    >
+      <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">06</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">Laboratory &amp; Builds</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            Exploring What&apos;s Possible.
+          </h2>
+        </div>
+
+        <div class="reveal-on-scroll rounded-sm border border-white/[0.08] bg-[#141414] p-8 sm:p-12 lg:p-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-8">
+              <div class="inline-flex items-center gap-2.5 mb-5">
+                <span class="h-2 w-2 rounded-full bg-[#C8A96B]"></span>
+                <span class="text-xs font-medium tracking-[0.24em] text-[#C8A96B] uppercase">
+                  In Progress &bull; 2026
+                </span>
+              </div>
+
+              <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-white mb-5">
+                Currently Learning. Constantly Building.
+              </h3>
+
+              <p class="max-w-2xl text-base sm:text-lg font-light text-[#EDEDED]/80 leading-relaxed">
+                My journey in technology is just beginning. I am exploring Python, Generative AI and new possibilities in software development.
+              </p>
+
+              <div class="mt-8">
+                <a
+                  href="https://github.com/mohammedrashik-creator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-3 rounded-sm border border-white/15 bg-[#080808] px-6 py-3.5 text-xs font-medium tracking-[0.2em] text-[#EDEDED] uppercase transition-all duration-300 hover:border-[#C8A96B] hover:text-[#C8A96B] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A96B]"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4 text-[#C8A96B]">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                  <span>Explore GitHub Profile</span>
+                  <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Architectural Future Slot Indicator -->
+            <div class="lg:col-span-4 rounded-sm border border-dashed border-white/15 bg-[#080808]/70 p-7 flex flex-col justify-between">
+              <span class="text-[10px] tracking-[0.24em] text-[#929292] uppercase">
+                Future Archive
+              </span>
+              <p class="my-6 font-editorial text-lg text-[#EDEDED]/90">
+                Reserved for upcoming Generative AI &amp; Python builds.
+              </p>
+              <div class="flex items-center gap-2 text-xs text-[#C8A96B]">
+                <i data-lucide="terminal" class="h-3.5 w-3.5"></i>
+                <span>Repository structure ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 08 – CONTACT ("Let's Connect.")                              -->
+    <!-- ==================================================================== -->
+    <section
+      id="contact"
+      class="relative py-24 md:py-32 bg-[#080808] border-t border-white/[0.06]"
+    >
+      <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+        <!-- Section Header -->
+        <div class="mb-14 md:mb-20 max-w-3xl reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs font-medium tracking-[0.25em] text-[#C8A96B] uppercase">07</span>
+            <span class="h-[1px] w-8 bg-[#C8A96B]/60"></span>
+            <span class="text-xs font-medium tracking-[0.22em] text-[#929292] uppercase">Get In Touch</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal tracking-[-0.015em] text-white leading-[1.15]">
+            Let&apos;s Connect.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <!-- Left Column – Direct Contact Details & Social Profiles -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-10 reveal-on-scroll">
+            <div>
+              <p class="text-base sm:text-lg font-light text-[#EDEDED]/80 leading-relaxed mb-8">
+                Have an opportunity, collaboration or an interesting idea? Let&apos;s connect.
+              </p>
+
+              <!-- Direct Action Buttons: Email Me & Call -->
+              <div class="flex flex-wrap items-center gap-4 mb-8">
+                <a
+                  href="mailto:mohammedrashikrashik1@gmail.com"
+                  class="inline-flex items-center justify-center gap-2.5 rounded-sm bg-[#C8A96B] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#080808] uppercase transition-colors hover:bg-[#d5b87e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B]"
+                >
+                  <i data-lucide="mail" class="h-4 w-4"></i>
+                  <span>Email Me</span>
+                </a>
+
+                <a
+                  href="tel:+918428508480"
+                  class="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/20 bg-transparent px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-white uppercase transition-colors hover:border-[#C8A96B] hover:text-[#C8A96B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B]"
+                >
+                  <i data-lucide="phone" class="h-4 w-4"></i>
+                  <span>Call</span>
+                </a>
+              </div>
+
+              <!-- Social Links: LinkedIn & GitHub -->
+              <div class="mb-10 space-y-3">
+                <a
+                  href="https://www.linkedin.com/in/mohammed-rashik-ba1689424/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex items-center justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-4 sm:p-5 transition-all duration-300 hover:border-[#C8A96B]/60 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B]"
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-[#C8A96B]/30 bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-semibold tracking-[0.2em] text-white uppercase group-hover:text-[#C8A96B] transition-colors">
+                        LinkedIn
+                      </span>
+                      <span class="mt-0.5 block text-xs text-[#929292]">
+                        in/mohammed-rashik-ba1689424
+                      </span>
+                    </div>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="h-4 w-4 text-[#929292] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C8A96B]"></i>
+                </a>
+
+                <a
+                  href="https://github.com/mohammedrashik-creator"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex items-center justify-between rounded-sm border border-white/[0.08] bg-[#141414] p-4 sm:p-5 transition-all duration-300 hover:border-[#C8A96B]/60 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B]"
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-sm border border-[#C8A96B]/30 bg-[#080808] text-[#C8A96B] transition-colors group-hover:border-[#C8A96B]">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-semibold tracking-[0.2em] text-white uppercase group-hover:text-[#C8A96B] transition-colors">
+                        GitHub
+                      </span>
+                      <span class="mt-0.5 block text-xs text-[#929292]">
+                        @mohammedrashik-creator
+                      </span>
+                    </div>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="h-4 w-4 text-[#929292] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C8A96B]"></i>
+                </a>
+              </div>
+
+              <!-- Structured Contact Information -->
+              <div class="space-y-6 border-t border-white/[0.08] pt-8">
+                <div>
+                  <span class="block text-[10px] tracking-[0.24em] text-[#929292] uppercase">
+                    Name
+                  </span>
+                  <p class="mt-1 text-base font-medium text-white">
+                    Mohammed Rashik S.
+                  </p>
+                </div>
+
+                <div>
+                  <span class="block text-[10px] tracking-[0.24em] text-[#929292] uppercase">
+                    Email
+                  </span>
+                  <div class="mt-1 flex items-center justify-between gap-2">
+                    <a
+                      href="mailto:mohammedrashikrashik1@gmail.com"
+                      class="text-sm sm:text-base text-[#EDEDED] hover:text-[#C8A96B] transition-colors break-all"
+                    >
+                      mohammedrashikrashik1@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      data-copy-text="mohammedrashikrashik1@gmail.com"
+                      aria-label="Copy email address"
+                      class="copy-btn shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/10 text-[#929292] hover:border-[#C8A96B] hover:text-[#C8A96B] transition-colors"
+                    >
+                      <i data-lucide="copy" class="icon-copy h-3.5 w-3.5"></i>
+                      <i data-lucide="check" class="icon-check h-3.5 w-3.5 text-[#C8A96B] hidden"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-[10px] tracking-[0.24em] text-[#929292] uppercase">
+                    Phone
+                  </span>
+                  <div class="mt-1 flex items-center justify-between gap-2">
+                    <a
+                      href="tel:+918428508480"
+                      class="text-sm sm:text-base text-[#EDEDED] hover:text-[#C8A96B] transition-colors"
+                    >
+                      8428508480
+                    </a>
+                    <button
+                      type="button"
+                      data-copy-text="8428508480"
+                      aria-label="Copy phone number"
+                      class="copy-btn shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/10 text-[#929292] hover:border-[#C8A96B] hover:text-[#C8A96B] transition-colors"
+                    >
+                      <i data-lucide="copy" class="icon-copy h-3.5 w-3.5"></i>
+                      <i data-lucide="check" class="icon-check h-3.5 w-3.5 text-[#C8A96B] hidden"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-[10px] tracking-[0.24em] text-[#929292] uppercase">
+                    Location
+                  </span>
+                  <p class="mt-1 flex items-center gap-2 text-sm sm:text-base text-[#EDEDED]">
+                    <i data-lucide="map-pin" class="h-4 w-4 text-[#C8A96B] shrink-0"></i>
+                    <span>Coimbatore, Tamil Nadu, India.</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column – Direct Email Client Contact Form -->
+          <div class="lg:col-span-7 reveal-on-scroll">
+            <form
+              id="portfolio-contact-form"
+              class="rounded-sm border border-white/[0.08] bg-[#141414] p-7 sm:p-10 space-y-6"
+            >
+              <div class="border-b border-white/[0.07] pb-4">
+                <h3 class="font-editorial text-2xl text-white">
+                  Compose Direct Message
+                </h3>
+                <p class="mt-1 text-xs text-[#929292]">
+                  Submitting prepares and launches your email client addressed to
+                  <span class="text-[#EDEDED]">mohammedrashikrashik1@gmail.com</span>.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label
+                    for="contact-name"
+                    class="block text-[11px] font-medium tracking-[0.2em] text-[#929292] uppercase mb-2.5"
+                  >
+                    Name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    class="w-full rounded-sm border border-white/10 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder-[#929292]/50 transition-colors focus:border-[#C8A96B] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="contact-email"
+                    class="block text-[11px] font-medium tracking-[0.2em] text-[#929292] uppercase mb-2.5"
+                  >
+                    Email *
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full rounded-sm border border-white/10 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder-[#929292]/50 transition-colors focus:border-[#C8A96B] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="contact-subject"
+                  class="block text-[11px] font-medium tracking-[0.2em] text-[#929292] uppercase mb-2.5"
+                >
+                  Subject *
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Collaboration, Opportunity, or Inquiry"
+                  class="w-full rounded-sm border border-white/10 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder-[#929292]/50 transition-colors focus:border-[#C8A96B] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="contact-message"
+                  class="block text-[11px] font-medium tracking-[0.2em] text-[#929292] uppercase mb-2.5"
+                >
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full resize-y rounded-sm border border-white/10 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder-[#929292]/50 transition-colors focus:border-[#C8A96B] focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div
+                id="mail-client-notice"
+                role="status"
+                class="hidden rounded-sm border border-[#C8A96B]/40 bg-[#C8A96B]/10 px-4 py-3 text-xs text-[#EDEDED] leading-relaxed"
+              ></div>
+
+              <button
+                type="submit"
+                class="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-sm bg-[#C8A96B] px-8 py-4 text-xs font-semibold tracking-[0.2em] text-[#080808] uppercase transition-all duration-300 hover:bg-[#d5b87e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A96B]"
+              >
+                <span>Open in Email App</span>
+                <i data-lucide="send" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 09 – MINIMAL LUXURY FOOTER                                     -->
+  <!-- ====================================================================== -->
+  <footer class="bg-[#080808] border-t border-white/[0.08] py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/[0.06]">
+        <div>
+          <p class="font-editorial text-xl sm:text-2xl tracking-[0.14em] text-white uppercase">
+            MOHAMMED RASHIK S.
+          </p>
+          <p class="mt-2 text-sm font-light italic text-[#C8A96B]">
+            &ldquo;Driven by ambition. Defined by discipline.&rdquo;
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a
+            href="mailto:mohammedrashikrashik1@gmail.com"
+            class="text-xs tracking-[0.16em] text-[#929292] hover:text-[#C8A96B] transition-colors"
+          >
+            mohammedrashikrashik1@gmail.com
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/mohammed-rashik-ba1689424/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs tracking-[0.18em] text-[#929292] uppercase hover:text-[#C8A96B] transition-colors"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-3.5 w-3.5">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a
+            href="https://github.com/mohammedrashik-creator"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs tracking-[0.18em] text-[#929292] uppercase hover:text-[#C8A96B] transition-colors"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-3.5 w-3.5">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <button
+            id="back-to-top-btn"
+            type="button"
+            aria-label="Back to top"
+            class="group inline-flex items-center gap-2.5 rounded-sm border border-white/15 bg-[#141414] px-4 py-2.5 text-[11px] font-medium tracking-[0.2em] text-[#EDEDED] uppercase transition-colors hover:border-[#C8A96B] hover:text-[#C8A96B] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8A96B]"
+          >
+            <span>Back to Top</span>
+            <i data-lucide="arrow-up" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#929292]">
+        <p>
+          &copy; <span id="copyright-year">2026</span> Mohammed Rashik S.. All rights reserved.
+        </p>
+        <p class="tracking-[0.14em] uppercase text-[11px]">
+          Coimbatore, Tamil Nadu, India
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- INTERACTIVE SCRIPTS (PRELOADER, CURSOR, SCROLL SPY, FORM, CLIPBOARD)   -->
+  <!-- ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Lucide icons
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // 2. Dynamic Copyright Year
+      const yearSpan = document.getElementById('copyright-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+
+      // 3. Initial Preloader Fade-out
+      const preloader = document.getElementById('luxury-preloader');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (preloader) {
+        setTimeout(() => {
+          preloader.style.opacity = '0';
+          setTimeout(() => {
+            preloader.style.display = 'none';
+          }, 550);
+        }, prefersReducedMotion ? 300 : 1150);
+      }
+
+      // 4. Custom Desktop Cursor (Pointer: Fine only)
+      const cursorRing = document.getElementById('custom-cursor-ring');
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion;
+
+      if (isFinePointer && cursorRing && cursorDot) {
+        let mouseX = -100;
+        let mouseY = -100;
+        let ringX = -100;
+        let ringY = -100;
+        let cursorVisible = false;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.left = mouseX + 'px';
+          cursorDot.style.top = mouseY + 'px';
+
+          if (!cursorVisible) {
+            cursorVisible = true;
+            cursorRing.style.opacity = '1';
+            cursorDot.style.opacity = '1';
+          }
+
+          const interactive = e.target instanceof Element && e.target.closest('a, button, input, textarea, [role="button"]');
+          if (interactive) {
+            cursorRing.classList.add('is-hovering');
+          } else {
+            cursorRing.classList.remove('is-hovering');
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursorVisible = false;
+          cursorRing.style.opacity = '0';
+          cursorDot.style.opacity = '0';
+        });
+
+        const animateRing = () => {
+          ringX += (mouseX - ringX) * 0.2;
+          ringY += (mouseY - ringY) * 0.2;
+          cursorRing.style.left = ringX + 'px';
+          cursorRing.style.top = ringY + 'px';
+          requestAnimationFrame(animateRing);
+        };
+        requestAnimationFrame(animateRing);
+      }
+
+      // 5. Sticky Header Background, Scroll Progress Hairline & Scroll Spy
+      const header = document.getElementById('site-header');
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const sectionIds = ['home', 'about', 'education', 'skills', 'certifications', 'achievements', 'contact'];
+      const desktopNavLinks = document.querySelectorAll('[data-nav-link]');
+      const mobileNavLinks = document.querySelectorAll('[data-mobile-link]');
+
+      const updateScrollUI = () => {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+        if (progressBar) {
+          progressBar.style.transform = `scaleX(${progress})`;
+        }
+
+        if (header) {
+          if (scrollY > 36) {
+            header.classList.remove('bg-transparent', 'py-6');
+            header.classList.add('bg-[#080808]/90', 'backdrop-blur-md', 'border-b', 'border-white/[0.08]', 'py-4');
+          } else {
+            header.classList.add('bg-transparent', 'py-6');
+            header.classList.remove('bg-[#080808]/90', 'backdrop-blur-md', 'border-b', 'border-white/[0.08]', 'py-4');
+          }
+        }
+
+        // Scroll Spy
+        const scrollPos = scrollY + window.innerHeight * 0.35;
+        let currentSection = 'home';
+        for (let i = sectionIds.length - 1; i >= 0; i--) {
+          const el = document.getElementById(sectionIds[i]);
+          if (el && el.offsetTop <= scrollPos) {
+            currentSection = sectionIds[i];
+            break;
+          }
+        }
+
+        desktopNavLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav-link') === currentSection;
+          const underline = link.querySelector('.nav-underline');
+          if (isMatch) {
+            link.classList.add('text-[#C8A96B]');
+            link.classList.remove('text-[#929292]');
+            if (underline) {
+              underline.classList.add('w-full');
+              underline.classList.remove('w-0');
+            }
+          } else {
+            link.classList.remove('text-[#C8A96B]');
+            link.classList.add('text-[#929292]');
+            if (underline) {
+              underline.classList.remove('w-full');
+              underline.classList.add('w-0');
+            }
+          }
+        });
+
+        mobileNavLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-mobile-link') === currentSection;
+          if (isMatch) {
+            link.classList.add('text-[#C8A96B]', 'font-medium');
+            link.classList.remove('text-[#EDEDED]/80');
+          } else {
+            link.classList.remove('text-[#C8A96B]', 'font-medium');
+            link.classList.add('text-[#EDEDED]/80');
+          }
+        });
+      };
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // 6. Mobile Navigation Drawer Toggle
+      const menuToggleBtn = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-navigation-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      let isMobileMenuOpen = false;
+
+      const setMobileMenuState = (open) => {
+        isMobileMenuOpen = open;
+        if (!mobileDrawer || !menuToggleBtn) return;
+        menuToggleBtn.setAttribute('aria-expanded', String(open));
+        menuToggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+
+        if (open) {
+          mobileDrawer.classList.remove('hidden');
+          mobileDrawer.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          if (iconOpen) iconOpen.classList.add('hidden');
+          if (iconClose) iconClose.classList.remove('hidden');
+        } else {
+          mobileDrawer.classList.add('hidden');
+          mobileDrawer.classList.remove('flex');
+          document.body.style.overflow = '';
+          if (iconOpen) iconOpen.classList.remove('hidden');
+          if (iconClose) iconClose.classList.add('hidden');
+        }
+      };
+
+      if (menuToggleBtn) {
+        menuToggleBtn.addEventListener('click', () => setMobileMenuState(!isMobileMenuOpen));
+      }
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuState(false));
+      });
+
+      // 7. Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 8. Copy to Clipboard Buttons (using execCommand fallback for broad compatibility)
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy-text') || '';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = textToCopy;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            const copyIcon = btn.querySelector('.icon-copy');
+            const checkIcon = btn.querySelector('.icon-check');
+            if (copyIcon) copyIcon.classList.add('hidden');
+            if (checkIcon) checkIcon.classList.remove('hidden');
+            setTimeout(() => {
+              if (copyIcon) copyIcon.classList.remove('hidden');
+              if (checkIcon) checkIcon.classList.add('hidden');
+            }, 2200);
+          } catch (err) {
+            // Silently ignore if blocked
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+
+      // 9. Direct Email Client Contact Form Submission
+      const contactForm = document.getElementById('portfolio-contact-form');
+      const mailNotice = document.getElementById('mail-client-notice');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('contact-name').value.trim();
+          const emailVal = document.getElementById('contact-email').value.trim();
+          const subjectVal = document.getElementById('contact-subject').value.trim();
+          const messageVal = document.getElementById('contact-message').value.trim();
+
+          const recipient = 'mohammedrashikrashik1@gmail.com';
+          const finalSubject = subjectVal || `Portfolio Inquiry from ${nameVal}`;
+          const bodyLines = [
+            `Name: ${nameVal}`,
+            `Email: ${emailVal}`,
+            '',
+            messageVal,
+          ].join('\n');
+
+          const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(bodyLines)}`;
+
+          if (mailNotice) {
+            mailNotice.textContent = `Opening your default email application to send your message directly to ${recipient}.`;
+            mailNotice.classList.remove('hidden');
+          }
+
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      // 10. Back to Top Button
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
